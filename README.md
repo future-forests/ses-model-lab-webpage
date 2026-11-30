@@ -29,8 +29,8 @@ need and produce.
 
 **Calendar feed URL:** `https://future-forests.github.io/ses-model-lab-webpage/model_lab_calendar.ics`
 
-It covers the Model Lab Café, Hands on Science, the FuFo Coding Course,
-committee and cross-scenario meetings.
+It covers the Model Lab Café, Hands on Science, the FuFo Coding Course, the weekly
+Code Drop-in Clinic, committee and cross-scenario meetings.
 
 We recommend choosing the option "Refresh every day".
 
@@ -49,5 +49,8 @@ event to the calendar and the page updates itself; there is nothing to edit in
 - Every linked card also shows the event's topic: the part of the title after a colon
   (`Model Lab Café: Sensitivity Analysis`) in bold, followed by the `DESCRIPTION`
   (the "Notes" field in most calendar apps).
+- Repeating events are supported: a daily or weekly `RRULE` (with optional `INTERVAL`,
+  `UNTIL` or `COUNT`) is expanded up to 10 weeks ahead. To cancel one session of a series,
+  add an `EXDATE` line with that date, e.g. `EXDATE;TZID=Europe/Berlin:20261224T133000`.
 
 

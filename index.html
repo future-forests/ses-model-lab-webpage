@@ -1135,9 +1135,9 @@
           "external": true
         },
         {
-          "stage": "Every Thursday · 14:00–16:00",
+          "stage": "Every Thursday from 3 Dec · 13:30–15:30",
           "title": "Code Drop-in Clinic",
-          "desc": "Two hours every week in Adrien's office (Stadtstraße 5, room 00.008). Drop by with any coding frustration and we'll look at it together. No appointment needed, open to all.",
+          "desc": "Two hours every week in the small seminar room (Stadtstraße 5). Drop by with any coding frustration and we'll look at it together. No appointment needed, open to all.",
           "emoji": "🩺"
         }
       ]
@@ -1311,9 +1311,33 @@
         else if (name === 'SUMMARY') ev.title = unescape(value);
         else if (name === 'LOCATION') ev.location = unescape(value);
         else if (name === 'DESCRIPTION') ev.desc = unescape(value);
+        else if (name === 'RRULE') ev.rrule = Object.fromEntries(value.split(';').map(kv => kv.split('=')));
+        else if (name === 'EXDATE') (ev.exdates = ev.exdates || []).push(...value.split(',').map(icsStamp));
       }
     });
-    return events.sort((a, b) => a.start.localeCompare(b.start));
+    return events.flatMap(expandRepeats).sort((a, b) => a.start.localeCompare(b.start));
+  };
+
+  // Daily/weekly repeating events (RRULE with optional INTERVAL, UNTIL, COUNT; EXDATE skips a date),
+  // expanded up to 10 weeks ahead. Weekly repeats fall on the weekday of DTSTART.
+  const shiftDays = (s, n) => {
+    const d = new Date(Date.UTC(+s.slice(0, 4), s.slice(4, 6) - 1, +s.slice(6, 8) + n));
+    return d.toISOString().slice(0, 10).replace(/-/g, '') + s.slice(8);
+  };
+  const expandRepeats = (ev) => {
+    const r = ev.rrule;
+    if (!r || !['DAILY', 'WEEKLY'].includes(r.FREQ)) return [ev];
+    const step = (r.FREQ === 'WEEKLY' ? 7 : 1) * (+r.INTERVAL || 1);
+    const horizon = shiftDays(berlinStamp(new Date()), 70);
+    const until = r.UNTIL ? icsStamp(r.UNTIL) : null;
+    const skip = new Set((ev.exdates || []).map(s => s.slice(0, 8)));
+    const out = [];
+    for (let i = 0; ; i++) {
+      const start = shiftDays(ev.start, i * step);
+      if (start > horizon || (until && start > until) || (r.COUNT && i >= +r.COUNT)) break;
+      if (!skip.has(start.slice(0, 8))) out.push(Object.assign({}, ev, { start, end: ev.end && shiftDays(ev.end, i * step) }));
+    }
+    return out;
   };
 
   // Loaded once, shared by the calendar list and the cards; falls back to the published feed when opened from disk
