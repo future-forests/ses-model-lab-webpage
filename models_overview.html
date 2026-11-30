@@ -420,6 +420,36 @@
     </td>
   </tr>
 
+  <tr>
+    <td>
+      <div class="mname">Yasso20</div>
+      <!-- FuFo group using the model not yet confirmed -->
+      <span class="lang">Fortran / R</span>
+      <!-- Viskari et al. (2022) Geosci. Model Dev. 15, 1735–1752, doi:10.5194/gmd-15-1735-2022; github.com/YASSOmodel/Yasso20 (Fortran), R package github.com/YASSOmodel/Ryassofortran -->
+    </td>
+    <td><span class="type-tag t-eco">Soil carbon decomposition model</span></td>
+    <td>
+      <span class="io-label">Inputs</span>
+      <table class="io-table">
+        <tr><td class="var">Litter input</td><td class="res">site · annual</td><td class="desc">carbon input split into acid-hydrolysable (A, celluloses), water-soluble (W, sugars), ethanol-soluble (E, wax-like compounds) and non-soluble (N, lignin-like compounds) fractions</td></tr>
+        <tr><td class="var">Woody litter diameter</td><td class="res">site · annual</td><td class="desc">size of woody litter; sets its decomposition rate</td></tr>
+        <tr><td class="var">Air temperature</td><td class="res">site · monthly</td><td class="desc">°C; mean temperature of each of the 12 months</td></tr>
+        <tr><td class="var">Precipitation</td><td class="res">site · annual</td><td class="desc">mm; total annual precipitation</td></tr>
+        <tr><td class="var">Initial soil carbon</td><td class="res">site · per run</td><td class="desc">carbon in the A, W, E, N and H pools, or the steady state for a constant litter input</td></tr>
+        <tr><td class="var">Model parameters</td><td class="res">— · static</td><td class="desc">parameter set calibrated against litter-bag and soil carbon data (Viskari et al. 2022)</td></tr>
+      </table>
+      <span class="note">Annual timestep; climate enters as monthly mean temperatures and annual precipitation.</span>
+    </td>
+    <td>
+      <span class="io-label">Outputs</span>
+      <table class="io-table">
+        <tr><td class="var">Carbon pools</td><td class="res">site · annual</td><td class="desc">carbon in the A, W, E and N pools and in humus (H), the long-lived, stable soil organic carbon</td></tr>
+        <tr><td class="var">Total carbon stock</td><td class="res">site · annual</td><td class="desc">sum of the five pools; its change over time is the net carbon sink or source</td></tr>
+        <tr><td class="var">CO₂ release</td><td class="res">site · annual</td><td class="desc">carbon lost from the pools to CO₂ through decomposition (heterotrophic respiration)</td></tr>
+      </table>
+    </td>
+  </tr>
+
   <!-- ABM -->
   <tr class="ghead"><td colspan="4">ABM / Social-Ecological</td></tr>
 
