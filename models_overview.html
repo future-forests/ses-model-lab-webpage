@@ -238,7 +238,6 @@
   <tr>
     <td>
       <div class="mname">RoGeR</div>
-      <span class="pi">Weiler</span>
       <span class="lang">Python</span>
       <!-- Schwemmle et al. (2024) GMD 17:5249: "RoGeR is pure Python" -->
     </td>
@@ -280,7 +279,6 @@
   <tr>
     <td>
       <div class="mname">QUINCY</div>
-      <span class="pi">Orth · Kattenborn</span>
       <span class="lang">Fortran</span>
       <!-- Thum et al. (2019) GMD: "scientific code relies on software infrastructure from the MPI-ESM environment" — Fortran-based; confirmed via bgc-jena.mpg.de/bsi/projects/quincy/software -->
     </td>
@@ -317,7 +315,6 @@
   <tr>
     <td>
       <div class="mname">iLAND</div>
-      <span class="pi">Seifert · Stritih</span>
       <span class="lang">C++ / Qt</span>
       <!-- iland-model.org/QT: "we decided on C++ as the primary development language"; iland-model.org/Software+Tools: "iLand uses the cross platform C++ toolkit Qt" -->
     </td>
@@ -354,7 +351,6 @@
   <tr>
     <td>
       <div class="mname">LandClim</div>
-      <span class="pi">Albrecht · Haug</span>
       <!-- language not documented in peer-reviewed sources -->
     </td>
     <td><span class="type-tag t-eco">Dynamic vegetation model</span></td>
@@ -385,8 +381,37 @@
 
   <tr>
     <td>
+      <div class="mname">ForClim</div>
+      <span class="lang">C#</span>
+      <!-- Submitted by Andrea Ingrosso (Biometry), 30 Nov 2026 -->
+    </td>
+    <td><span class="type-tag t-eco">Process-based forest gap model</span></td>
+    <td>
+      <span class="io-label">Inputs</span>
+      <table class="io-table">
+        <tr><td class="var">Monthly weather</td><td class="res">site · monthly</td><td class="desc">monthly mean temperature and precipitation sums, either observed series or generated from climate statistics</td></tr>
+        <tr><td class="var">Soil properties</td><td class="res">site · static</td><td class="desc">plant-available water capacity (bucket size), available nitrogen, latitude, slope and aspect</td></tr>
+        <tr><td class="var">Initial forest state</td><td class="res">patch (100–10,000 m²) · per run</td><td class="desc">tree cohorts per patch with species, diameter and number of trees; can also start from bare ground or a spin-up state</td></tr>
+        <tr><td class="var">Species parameters</td><td class="res">— · static</td><td class="desc">parameter set per species for growth, establishment, mortality and tolerances to shade, drought, cold and nutrients (30 Central European species)</td></tr>
+        <tr><td class="var">Climate change scenario</td><td class="res">site · monthly</td><td class="desc">optional; temperature and precipitation offsets applied to the climate</td></tr>
+        <tr><td class="var">Management prescriptions</td><td class="res">stand · annual</td><td class="desc">optional; harvest and thinning rules</td></tr>
+        <tr><td class="var">Simulation configuration</td><td class="res">— · per run</td><td class="desc">model variant, number of patches, patch size, simulation period, snow module on/off, random seed</td></tr>
+      </table>
+    </td>
+    <td>
+      <span class="io-label">Outputs</span>
+      <table class="io-table">
+        <tr><td class="var">Stand aggregates</td><td class="res">site (mean of patches) · annual</td><td class="desc">basal area, stem number, biomass and other stand variables</td></tr>
+        <tr><td class="var">Species aggregates</td><td class="res">site × species · annual</td><td class="desc">basal area, stem number and biomass per species</td></tr>
+        <tr><td class="var">Cohort state</td><td class="res">patch × cohort · annual</td><td class="desc">optional; species, diameter and number of trees per cohort</td></tr>
+        <tr><td class="var">Water balance</td><td class="res">site · annual</td><td class="desc">soil water, drought index and related water-submodule variables</td></tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
       <div class="mname">FINN</div>
-      <span class="pi">Käber · Pichler</span>
       <span class="lang">R / torch</span>
       <!-- finnverse.github.io/FINN: "FINN is an R package designed for modular, dynamic vegetation (forest) models... implemented in torch for R"; Pichler & Käber (2026) Methods Ecol Evol, doi:10.1111/2041-210X.70347; preprint arXiv:2508.01228 -->
     </td>
@@ -422,8 +447,35 @@
 
   <tr>
     <td>
+      <div class="mname">PPA (Perfect Plasticity Approximation)</div>
+      <span class="lang">R</span>
+      <!-- Submitted by Andrea Ingrosso (Biometry), 30 Nov 2026 -->
+    </td>
+    <td><span class="type-tag t-eco">Demographic / statistical forest model (cohort-based)</span></td>
+    <td>
+      <span class="io-label">Inputs</span>
+      <table class="io-table">
+        <tr><td class="var">Initial forest state</td><td class="res">plot (e.g. 1 ha) · per run</td><td class="desc">tree cohorts with species, diameter and number of trees per hectare; heights or crown allometry are used to assign trees to canopy layers</td></tr>
+        <tr><td class="var">Growth and mortality rates</td><td class="res">species × canopy layer · annual</td><td class="desc">diameter growth and annual mortality per species and layer, estimated from repeated forest inventory data</td></tr>
+        <tr><td class="var">Recruitment</td><td class="res">species · annual</td><td class="desc">number of recruits entering the smallest size class, as a constant rate or scaled by the basal area of the species</td></tr>
+        <tr><td class="var">Crown allometry</td><td class="res">species · static</td><td class="desc">relationship between diameter and crown area</td></tr>
+        <tr><td class="var">Simulation configuration</td><td class="res">— · per run</td><td class="desc">plot area, number of canopy layers, time step, simulation period</td></tr>
+      </table>
+    </td>
+    <td>
+      <span class="io-label">Outputs</span>
+      <table class="io-table">
+        <tr><td class="var">Stand aggregates</td><td class="res">plot · per timestep</td><td class="desc">basal area, stem number and crown area</td></tr>
+        <tr><td class="var">Species aggregates</td><td class="res">plot × species · per timestep</td><td class="desc">basal area and stem number per species</td></tr>
+        <tr><td class="var">Canopy layers</td><td class="res">plot × layer · per timestep</td><td class="desc">crown area and trees per canopy layer</td></tr>
+        <tr><td class="var">Cohort state</td><td class="res">plot × cohort · per timestep</td><td class="desc">species, diameter, number of trees and layer of each cohort</td></tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
       <div class="mname">Yasso20</div>
-      <!-- FuFo group using the model not yet confirmed -->
       <span class="lang">Fortran / R</span>
       <!-- Viskari et al. (2022) Geosci. Model Dev. 15, 1735–1752, doi:10.5194/gmd-15-1735-2022; github.com/YASSOmodel/Yasso20 (Fortran), R package github.com/YASSOmodel/Ryassofortran -->
     </td>
@@ -456,7 +508,6 @@
   <tr>
     <td>
       <div class="mname">CRAFTY-EU / LandSyMM</div>
-      <span class="pi">Brown</span>
       <span class="lang">Java</span>
       <!-- github.com/CRAFTY-ABM: "An ABM framework designed for modelling land use...in Java" -->
     </td>
@@ -487,8 +538,7 @@
 
   <tr>
     <td>
-      <div class="mname">Hanewinkel Partial Equilibrium (GFPM)</div>
-      <span class="pi">Hanewinkel · Seifert · Pauliuk · Stritih</span>
+      <div class="mname">Partial Equilibrium (GFPM)</div>
       <span class="lang">GAMS / QPELPS</span>
       <!-- Buongiorno & Zhu (2015) users manual: "GFPM uses the QPELPS (Quadratic Price Endogenous Linear Programming System) software" -->
     </td>
@@ -519,8 +569,7 @@
 
   <tr>
     <td>
-      <div class="mname">Pauliuk Wood Cascade (RECC)</div>
-      <span class="pi">Pauliuk</span>
+      <div class="mname">Wood Cascade (RECC)</div>
       <span class="lang">Python</span>
       <!-- Pauliuk & Heeren (2020) J. Ind. Ecol.: "ODYM is an open source framework for material systems modelling programmed in Python"; github.com/IndEcol/RECC-ODYM -->
     </td>
@@ -550,8 +599,7 @@
 
   <tr>
     <td>
-      <div class="mname">Schanz FESMarkets (NoMFES)</div>
-      <span class="pi">Schanz</span>
+      <div class="mname">FESMarkets (NoMFES)</div>
       <!-- language not documented in Mager et al. (2023) — structural/conceptual model -->
     </td>
     <td><span class="type-tag t-market">Structural network model</span></td>
