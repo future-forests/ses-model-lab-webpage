@@ -336,6 +336,8 @@
       <table class="io-table">
         <tr><td class="var">Tree state</td><td class="res">individual tree · annual</td><td class="desc">x/y (m), DBH (cm), height (m), basal area (m²), volume (m³), age, leaf area (m²), foliage/stem/branch/fine root/coarse root biomass (kg), stress index (0–1), reserve pool (kg)</td></tr>
         <tr><td class="var">Removed trees</td><td class="res">individual tree · event</td><td class="desc">same fields as above + removal cause flag: mortality, harvest, bark beetle, wind, fire</td></tr>
+        <!-- added on input from Christina (iLand user), Dec 2026; details per agent: iland-model.org/wiki/disturbance-modules.html -->
+        <tr><td class="var">Disturbance dynamics</td><td class="res">resource unit (100 m) · annual</td><td class="desc">disturbance patch size, number of disturbance events, agent type, basal area killed, stems killed; a separate output for each disturbance agent</td></tr>
         <tr><td class="var">Stand aggregates</td><td class="res">resource unit × species (100 m) · annual</td><td class="desc">count/ha, mean DBH (cm), mean height (m), volume (m³/ha), total carbon (kg/ha), basal area (m²/ha), NPP (kg/ha), LAI</td></tr>
         <tr><td class="var">Landscape aggregates</td><td class="res">landscape · annual</td><td class="desc">same variables summed/averaged over full simulation extent per species</td></tr>
         <tr><td class="var">C and N pools</td><td class="res">resource unit (100 m) · annual</td><td class="desc">above/belowground living biomass C, snags, downed wood, litter, soil organic matter (tC/ha)</td></tr>
