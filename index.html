@@ -1391,6 +1391,12 @@
     });
   };
 
+  // Events of a recurring format (e.g. Model Lab Café): their description (abstract, speaker bio)
+  // is shown on that format's card, not in the calendar list
+  const recurringKeys = data.sections.filter(s => s.type === 'cards')
+    .flatMap(s => s.cards || []).filter(c => c.calendar).map(c => fold(c.calendar));
+  const isRecurring = (e) => recurringKeys.some(k => fold(e.title || '').includes(k));
+
   const calendarBody = (sec) => {
     const show = sec.show || 6;
     const list = el('div', { class: 'cal-list' }, el('p', { class: 'cal-empty' }, 'Loading dates…'));
@@ -1414,7 +1420,7 @@
           el('div', {}, [
             el('p', { class: 'cal-when' }, [time, e.location].filter(Boolean).join(' · ')),
             el('p', { class: 'cal-title' }, e.title || ''),
-            e.desc ? el('p', { class: 'cal-desc' }, e.desc) : null
+            e.desc && !isRecurring(e) ? el('p', { class: 'cal-desc' }, e.desc) : null
           ])
         ]));
       });
