@@ -409,6 +409,24 @@ DESCRIPTION:Presented by Rafael Pinheiro
 URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
 END:VEVENT
 BEGIN:VEVENT
+UID:ses-workshop-idea-meeting-dec@ses-model-lab
+DTSTAMP:20261203T080000Z
+DTSTART;TZID=Europe/Berlin:20261214T103000
+DTEND;TZID=Europe/Berlin:20261214T113000
+SUMMARY:SES Model Lab Workshop Idea meeting
+LOCATION:Ground Floor Seminar Room\, Stadtstraße 5
+END:VEVENT
+BEGIN:VEVENT
+UID:ses-model-lab-cafe-jan@ses-model-lab
+DTSTAMP:20261203T080000Z
+DTSTART;TZID=Europe/Berlin:20270114T130000
+DTEND;TZID=Europe/Berlin:20270114T140000
+SUMMARY:Model Lab Café: Participatory modeling
+LOCATION:Herderbau Library\, 3rd floor
+DESCRIPTION:Nicolas Salliou is an expert on participatory modelling\, which he teaches at ETH Zürich\, and vice-president of the Companion Modelling association in France. He will also be working with us on an incubator project to develop a serious game for Future Forests.
+URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
+END:VEVENT
+BEGIN:VEVENT
 UID:ses-decision-making-model-apr@ses-model-lab
 DTSTAMP:20261015T120000Z
 DTSTART;TZID=Europe/Berlin:20270406T150000
