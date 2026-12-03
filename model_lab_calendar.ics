@@ -403,9 +403,9 @@ UID:ses-model-lab-cafe-dec@ses-model-lab
 DTSTAMP:20261126T080000Z
 DTSTART;TZID=Europe/Berlin:20261210T130000
 DTEND;TZID=Europe/Berlin:20261210T140000
-SUMMARY:Model Lab Café: Finding hypermodules in interaction networks
+SUMMARY:Model Lab Café: From Bipartite to Tripartite: mechanisms shaping and connecting the structures of ecological networks
 LOCATION:Herderbau Library\, 3rd floor
-DESCRIPTION:Presented by Rafael Pinheiro
+DESCRIPTION:Presented by Rafael Pinheiro\nSpecies interactions are often studied as isolated bipartite networks\, such as plant–herbivore networks. Ecological and evolutionary mechanisms\, including functional matching\, species abundances\, and spatial distributions\, shape the structure of these networks. Here\, we ask whether these mechanisms can also link network structure across interaction types. To address this question\, we introduce the concept of hypermodules in tripartite networks\, such as plant–herbivore–parasitoid networks\, and develop a method to detect them. Applying this method to a diverse set of empirical tripartite networks\, we find that hypermodules are common. We discuss how hypermodular structure may influence the propagation of cascading effects across interaction types and the resilience of interaction systems to disturbance. Finally\, we provide open tools that researchers can use to detect hypermodules and analyse their own tripartite network data.
 URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
 END:VEVENT
 BEGIN:VEVENT
