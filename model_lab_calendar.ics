@@ -379,12 +379,21 @@ LOCATION:First Floor Seminar Room\, Stadtstraße 5
 DESCRIPTION:Research study meeting
 END:VEVENT
 BEGIN:VEVENT
+UID:ses-code-clinic-20261208@ses-model-lab
+DTSTAMP:20261208T080000Z
+DTSTART;TZID=Europe/Berlin:20261208T133000
+DTEND;TZID=Europe/Berlin:20261208T153000
+SUMMARY:Code Drop-in Clinic
+LOCATION:Adrien's office\, Stadtstraße 5
+DESCRIPTION:Today only in Adrien's office. Drop by with any coding frustration — no appointment needed\, open to all
+END:VEVENT
+BEGIN:VEVENT
 UID:ses-code-clinic-weekly@ses-model-lab
 DTSTAMP:20261130T120000Z
 DTSTART;TZID=Europe/Berlin:20261208T133000
 DTEND;TZID=Europe/Berlin:20261208T153000
 RRULE:FREQ=WEEKLY;BYDAY=TU
-EXDATE;TZID=Europe/Berlin:20261222T133000,20261229T133000
+EXDATE;TZID=Europe/Berlin:20261208T133000,20261222T133000,20261229T133000
 SUMMARY:Code Drop-in Clinic
 LOCATION:Small Seminar Room\, Stadtstraße 5
 DESCRIPTION:Drop by with any coding frustration — no appointment needed\, open to all
