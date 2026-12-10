@@ -436,6 +436,39 @@ DESCRIPTION:Nicolas Salliou is an expert on participatory modelling\, which he t
 URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
 END:VEVENT
 BEGIN:VEVENT
+UID:ses-committee-meeting-jan@ses-model-lab
+DTSTAMP:20261210T080000Z
+DTSTART;TZID=Europe/Berlin:20270115T133000
+DTEND;TZID=Europe/Berlin:20270115T143000
+SUMMARY:SES Model Lab committee meeting
+LOCATION:Herderbau Library\, 3rd floor
+END:VEVENT
+BEGIN:VEVENT
+UID:ses-scenarios-working-group-jan@ses-model-lab
+DTSTAMP:20261210T080000Z
+DTSTART;TZID=Europe/Berlin:20270118T160000
+DTEND;TZID=Europe/Berlin:20270118T173000
+SUMMARY:SES Scenarios Working Group Meeting
+LOCATION:Ground Floor Seminar Room\, Stadtstraße 5
+END:VEVENT
+BEGIN:VEVENT
+UID:ses-iland-uncertainty-jan@ses-model-lab
+DTSTAMP:20261210T080000Z
+DTSTART;TZID=Europe/Berlin:20270119T140000
+DTEND;TZID=Europe/Berlin:20270119T151500
+SUMMARY:Uncertainty in iLAND group meeting
+LOCATION:First Floor Seminar Room\, Stadtstraße 5
+END:VEVENT
+BEGIN:VEVENT
+UID:ses-model-lab-cafe-feb@ses-model-lab
+DTSTAMP:20261210T080000Z
+DTSTART;TZID=Europe/Berlin:20270204T130000
+DTEND;TZID=Europe/Berlin:20270204T140000
+SUMMARY:Model Lab Café: iLAND – what the model can and can't do?
+LOCATION:Herderbau Library\, 3rd floor
+URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
+END:VEVENT
+BEGIN:VEVENT
 UID:ses-decision-making-model-apr@ses-model-lab
 DTSTAMP:20261015T120000Z
 DTSTART;TZID=Europe/Berlin:20270406T150000
