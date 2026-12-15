@@ -182,7 +182,7 @@
         if (m !== month) { month = m; nodes.push(el('h3', { class: 'cal-month' + extra }, m)); }
         const sameDay = e.end && e.end.slice(0, 8) === e.start.slice(0, 8);
         const time = e.allDay ? 'All day' : hhmm(e.start) + (sameDay ? '–' + hhmm(e.end) : '');
-        nodes.push(el('div', { class: 'cal-row' + extra }, [
+        nodes.push(el('div', { class: 'cal-row' + extra, 'data-when': eventWhen(e, { weekday: true }) }, [
           el('div', { class: 'cal-date' }, [
             el('span', { class: 'cal-wd' }, day.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })),
             el('span', { class: 'cal-day' }, String(day.getUTCDate()))
@@ -234,7 +234,7 @@
         sec.howtoNote ? el('p', {}, sec.howtoNote) : null
       ])
     ]);
-    return el('div', {}, [
+    return el('div', { class: 'cal' }, [
       list,
       el('div', { class: 'cal-subscribe' }, [
         el('div', { class: 'cal-actions' }, [
@@ -247,28 +247,25 @@
     ]);
   };
 
-  // --- brand ---
-  const brandWrap = document.querySelector('.brand .wrap');
-  const lockup = el('div', { class: 'brand-lockup' });
-  if (data.brand.logo) {
-    lockup.appendChild(el('img', { src: data.brand.logo, alt: 'SES-ModelLab logo' }));
-  }
-  lockup.appendChild(el('span', { class: 'brand-mark' }, data.brand.mark));
-  brandWrap.appendChild(lockup);
+  // --- logos: each is a mask filled with the text colour, so it can turn yellow on hover ---
+  const logoLink = (name, href, src, label) => el('a', { class: 'logo logo-' + name, href, 'aria-label': label, style: '--logo: url("' + src + '")' });
+  const uniLogo = () => logoLink('uni', 'https://uni-freiburg.de/', data.brand.uniLogo, 'Universität Freiburg');
 
-  const brandRight = el('div', { class: 'brand-right' });
-  if (data.brand.fufoLogo) {
-    brandRight.appendChild(el('img', { src: data.brand.fufoLogo, alt: 'Future Forests logo' }));
-  }
-  brandWrap.appendChild(brandRight);
+  // --- header: university logo, Future Forests logo below it ---
+  document.querySelector('.brand .wrap').prepend(el('div', { class: 'brand-logos' }, [
+    uniLogo(),
+    logoLink('fufo', 'https://uni-freiburg.de/futureforests/', data.brand.fufoLogo, 'Future Forests')
+  ]));
 
   // --- hero ---
   const app = document.getElementById('app');
   const hero = el('section', { class: 'hero' }, [
     wrap([
       el('div', { class: 'hero-text' }, [
-        el('p', { class: 'hero-eyebrow' }, data.hero.eyebrow),
-        el('h1', {}, data.hero.headline),
+        el('h1', {}, [
+          data.brand.logo ? el('img', { src: data.brand.logo, alt: '' }) : null,
+          data.brand.mark
+        ]),
         data.hero.lede ? el('p', { class: 'hero-lede' }, data.hero.lede) : null
       ]),
       data.hero.role ? (function () {
@@ -290,7 +287,6 @@
   // --- sections ---
   data.sections.forEach(sec => {
     const head = el('div', { class: 'section-head' }, [
-      el('span', { class: 'section-num' }, sec.num),
       el('span', { class: 'section-eyebrow' }, sec.eyebrow),
       el('h2', {}, sec.title),
       sec.lede ? el('p', { class: 'lede' }, [
@@ -448,13 +444,11 @@
     app.appendChild(section);
   });
 
-  // --- floating section nav ---
-  const nav = el('nav', { class: 'floatnav', 'aria-label': 'Sections' });
+  // --- section nav, in the bar under the header ---
+  const nav = el('nav', { class: 'sitenav', 'aria-label': 'Sections' });
   const navList = el('ul');
   const navLinks = data.sections.map(sec => {
-    const a = el('a', { href: '#' + secId(sec) }, [
-      el('span', { class: 'fn-label' }, sec.nav || sec.eyebrow)
-    ]);
+    const a = el('a', { href: '#' + secId(sec) }, sec.nav || sec.eyebrow);
     a.addEventListener('click', (e) => {
       const target = document.getElementById(secId(sec));
       if (!target) return;
@@ -466,7 +460,7 @@
     return a;
   });
   nav.appendChild(navList);
-  document.body.appendChild(nav);
+  document.querySelector('.navbar .wrap').appendChild(nav);
 
   // Highlight the section currently occupying the top of the viewport
   const sections = data.sections.map(sec => document.getElementById(secId(sec)));
@@ -497,19 +491,69 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  // --- footer ---
-  const fSite = document.querySelector('footer.site');
-  const fWrap = fSite.querySelector('.wrap');
-  const left = el('span', {}, data.footer.left + ' · ');
-  left.appendChild(el('a', {
-    href: 'https://uni-freiburg.de/impressum/',
-    target: '_blank',
-    rel: 'noopener noreferrer'
-  }, 'Impressum'));
-  fWrap.appendChild(left);
-  const right = el('span', {}, data.footer.right.label + ': ');
-  right.appendChild(el('a', { href: data.footer.right.url }, data.footer.right.text));
-  fWrap.appendChild(right);
+  // --- search: cards, calendar dates and section text on this page ---
+  const search = document.querySelector('dialog.search');
+  const searchInput = search.querySelector('input');
+  const searchCount = search.querySelector('.search-count');
+  const searchResults = search.querySelector('.search-results');
+  // A section's heading and each of its cards or dates; a section without cards is one result
+  const searchUnits = () => [...document.querySelectorAll('#app .block')].flatMap(block => {
+    const items = [...block.querySelectorAll('.card, .group-intro, .cal-row')];
+    return items.length ? [block.querySelector('.section-head'), ...items] : [block];
+  });
+  // Scrolls to a result, showing it first if it is behind "Show all" or "Read more"
+  const reveal = (unit, words) => {
+    search.close();
+    const list = unit.closest('.cal-list');
+    if (unit.classList.contains('is-extra') && !list.classList.contains('show-all')) list.querySelector('.cal-toggle').click();
+    unit.querySelectorAll('details').forEach(d => { if (words.some(w => fold(d.textContent).includes(w))) d.open = true; });
+    unit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    unit.classList.add('is-found');
+    setTimeout(() => unit.classList.remove('is-found'), 2000);
+  };
+  const runSearch = () => {
+    const query = searchInput.value.trim();
+    const words = query.split(/\s+/).map(fold).filter(Boolean);
+    // Cards and sections first, then calendar dates, each in page order
+    const hits = words.length ? searchUnits().filter(u => words.every(w => fold(u.textContent).includes(w)))
+      .sort((a, b) => a.classList.contains('cal-row') - b.classList.contains('cal-row')) : [];
+    searchCount.textContent = !words.length ? '' : hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results for “' + query + '”';
+    searchResults.replaceChildren(...hits.map(unit => {
+      const title = unit.querySelector('.cal-title, h3, h2');
+      const match = [...unit.querySelectorAll('p, li, dd')].find(p => !p.contains(title) && words.some(w => fold(p.textContent).includes(w)));
+      const text = match ? match.textContent.trim() : '';
+      const hit = el('button', { type: 'button', class: 'search-hit' }, [
+        el('span', { class: 'search-title' }, title.textContent),
+        el('span', { class: 'search-meta' }, [unit.closest('.block').querySelector('.section-eyebrow').textContent, unit.dataset.when].filter(Boolean).join(' · ')),
+        text ? el('span', { class: 'search-snippet' }, text.length > 160 ? text.slice(0, 157) + '…' : text) : null
+      ]);
+      hit.addEventListener('click', () => reveal(unit, words));
+      return el('li', {}, hit);
+    }));
+  };
+  searchInput.addEventListener('input', runSearch);
+  // Enter opens the first result
+  search.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const first = searchResults.querySelector('.search-hit');
+    if (first) first.click();
+  });
+  document.querySelector('.search-open').addEventListener('click', () => {
+    search.showModal();
+    searchInput.focus();
+    searchInput.select();
+    runSearch();
+  });
+  search.querySelector('.search-close').addEventListener('click', () => search.close());
+  // A click outside the panel lands on the dialog itself
+  search.addEventListener('click', (e) => { if (e.target === search) search.close(); });
+
+  // --- footer: links, cluster name, university logo ---
+  document.querySelector('footer.site .wrap').append(
+    el('ul', { class: 'footer-links' }, data.footer.links.map(l => el('li', {}, el('a', { href: l.url }, l.text)))),
+    el('p', { class: 'footer-title' }, data.footer.title),
+    uniLogo()
+  );
 
   // --- theme toggle ---
   document.querySelector('.theme-toggle').addEventListener('click', () => {
