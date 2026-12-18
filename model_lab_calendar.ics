@@ -461,11 +461,12 @@ LOCATION:First Floor Seminar Room\, Stadtstraße 5
 END:VEVENT
 BEGIN:VEVENT
 UID:ses-model-lab-cafe-feb@ses-model-lab
-DTSTAMP:20261214T080000Z
+DTSTAMP:20261218T080000Z
 DTSTART;TZID=Europe/Berlin:20270204T130000
-DTEND;TZID=Europe/Berlin:20270204T140000
+DTEND;TZID=Europe/Berlin:20270204T150000
 SUMMARY:Model Lab Café
 LOCATION:Herderbau Library\, 3rd floor
+DESCRIPTION:Presented by Maja Schlüter and Anja Klein
 URL:https://uni-freiburg.zoom-x.de/j/68539850684?pwd=9Z3TTXL09IY50hqmbKnZeJN1uN1rCu.1
 END:VEVENT
 BEGIN:VEVENT
